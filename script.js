@@ -62,24 +62,26 @@ import {initializeApp} from "https://www.gstatic.com/firebasejs/10.7.1/firebase-
                 return isDashboardAdmin;
             }
 
+            // ===============================
+            // OPEN OTHER APPLICATION - ADMIN
+            // ===============================
             window.openOtherApp = function () {
                 if (!auth.currentUser || !isDashboardAdmin) {
                     alert("Akses ditolak. Menu ini hanya untuk Admin.");
                     return;
                 }
-            
                 window.open(
                     OTHER_APP_URL,
                     "_blank",
                     "noopener,noreferrer"
                 );
-                        
+            };
+            
             window.openOtherApp1 = function () {
                 if (!auth.currentUser || !isDashboardAdmin) {
                     alert("Akses ditolak. Menu ini hanya untuk Admin.");
                     return;
                 }
-            
                 window.open(
                     OTHER_APP_URL1,
                     "_blank",
