@@ -93,6 +93,11 @@ import {initializeApp} from "https://www.gstatic.com/firebasejs/10.7.1/firebase-
                     "noopener,noreferrer"
                 );
             };
+           window.openOtherApp2 = function () {
+                if (!auth.currentUser || !isDashboardAdmin) {
+                    alert("Akses ditolak. Menu ini hanya untuk Admin.");
+                    return;
+                }
             window.open(
                     OTHER_APP_URL2,
                     "_blank",
