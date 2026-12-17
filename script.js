@@ -19,22 +19,56 @@ import {initializeApp} from "https://www.gstatic.com/firebasejs/10.7.1/firebase-
             const db = getFirestore(app);
             let isDashboardAdmin = false;
 
+            // LINK APLIKASI TUJUAN
+            const OTHER_APP_URL = "https://jeffanind.github.io/Item-Data-Gallery-Product/";
+
+            
             async function refreshDashboardAdminAccess(user) {
                 isDashboardAdmin = false;
+            
                 const uploadButton = document.getElementById("dashboardUploadTabButton");
+                const otherAppButton = document.getElementById("otherAppButton");
+            
                 if (uploadButton) uploadButton.style.display = "none";
+                if (otherAppButton) otherAppButton.style.display = "none";
+            
                 if (!user) return false;
+            
                 try {
-                    // Role ditetapkan melalui dokumen Firestore userRoles/{UID}, bukan sekadar karena akun bisa login.
                     const roleSnapshot = await getDoc(doc(db, "userRoles", user.uid));
-                    isDashboardAdmin = roleSnapshot.exists() && String(roleSnapshot.data()?.role || "").toLowerCase() === "admin";
-                    if (uploadButton) uploadButton.style.display = isDashboardAdmin ? "inline-block" : "none";
+            
+                    isDashboardAdmin =
+                        roleSnapshot.exists() &&
+                        String(roleSnapshot.data()?.role || "").toLowerCase() === "admin";
+            
+                    if (uploadButton) {
+                        uploadButton.style.display = isDashboardAdmin ? "inline-block" : "none";
+                    }
+            
+                    if (otherAppButton) {
+                        otherAppButton.style.display = isDashboardAdmin ? "inline-block" : "none";
+                    }
+            
                 } catch (error) {
-                    console.error("Gagal memeriksa role admin dashboard:", error);
+                    console.error("Gagal memeriksa role admin:", error);
                     isDashboardAdmin = false;
                 }
+            
                 return isDashboardAdmin;
             }
+            window.openOtherApp = function () {
+            
+                if (!auth.currentUser || !isDashboardAdmin) {
+                    alert("Akses ditolak. Menu ini hanya untuk Admin.");
+                    return;
+                }
+            
+                window.open(
+                    OTHER_APP_URL,
+                    "_blank",
+                    "noopener,noreferrer"
+                );
+            };
 
             window.toggleMenu = () => {
                 const sidebar = document.getElementById("sidebar");
@@ -1888,7 +1922,11 @@ import {initializeApp} from "https://www.gstatic.com/firebasejs/10.7.1/firebase-
                 } else {
                     isDashboardAdmin = false;
                     const uploadButton = document.getElementById("dashboardUploadTabButton");
+                    const otherAppButton = document.getElementById("otherAppButton");
+                            
                     if (uploadButton) uploadButton.style.display = "none";
+                    if (otherAppButton) otherAppButton.style.display = "none";
+                            
                     document.getElementById("loginPage").style.display = "flex";
                     document.getElementById("dashboardPage").style.display = "none";
 
