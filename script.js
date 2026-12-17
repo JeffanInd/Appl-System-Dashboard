@@ -22,6 +22,7 @@ import {initializeApp} from "https://www.gstatic.com/firebasejs/10.7.1/firebase-
             // LINK APLIKASI TUJUAN
             const OTHER_APP_URL = "https://jeffanind.github.io/Item-Data-Gallery-Product/";
             const OTHER_APP_URL1 = "https://jeffanind.github.io/Purchase-Order-Data/";
+            const OTHER_APP_URL2 = "https://jeffanind.github.io/Shipping-Dashboard-Upload/";
 
             async function refreshDashboardAdminAccess(user) {
                 isDashboardAdmin = false;
@@ -29,9 +30,12 @@ import {initializeApp} from "https://www.gstatic.com/firebasejs/10.7.1/firebase-
                 const uploadButton = document.getElementById("dashboardUploadTabButton");
                 const otherAppButton = document.getElementById("otherAppButton");
                 const otherAppButton1 = document.getElementById("otherAppButton1");
+                const otherAppButton2 = document.getElementById("otherAppButton2");
             
                 if (uploadButton) uploadButton.style.display = "none";
                 if (otherAppButton) otherAppButton.style.display = "none";
+                if (otherAppButton1) otherAppButton1.style.display = "none";
+                if (otherAppButton2) otherAppButton2.style.display = "none";
             
                 if (!user) return false;
             
@@ -49,8 +53,11 @@ import {initializeApp} from "https://www.gstatic.com/firebasejs/10.7.1/firebase-
                     if (otherAppButton) {
                         otherAppButton.style.display = isDashboardAdmin ? "inline-block" : "none";
                     }
-                    if (otherAppButton) {
+                    if (otherAppButton1) {
                         otherAppButton1.style.display = isDashboardAdmin ? "inline-block" : "none";
+                    }
+                    if (otherAppButton2) {
+                        otherAppButton2.style.display = isDashboardAdmin ? "inline-block" : "none";
                     }
             
                 } catch (error) {
@@ -82,6 +89,12 @@ import {initializeApp} from "https://www.gstatic.com/firebasejs/10.7.1/firebase-
                 }
                 window.open(
                     OTHER_APP_URL1,
+                    "_blank",
+                    "noopener,noreferrer"
+                );
+            };
+            window.open(
+                    OTHER_APP_URL2,
                     "_blank",
                     "noopener,noreferrer"
                 );
@@ -1941,10 +1954,12 @@ import {initializeApp} from "https://www.gstatic.com/firebasejs/10.7.1/firebase-
                     const uploadButton = document.getElementById("dashboardUploadTabButton");
                     const otherAppButton = document.getElementById("otherAppButton");
                     const otherAppButton1 = document.getElementById("otherAppButton1");
+                    const otherAppButton2 = document.getElementById("otherAppButton2");
                             
                     if (uploadButton) uploadButton.style.display = "none";
                     if (otherAppButton) otherAppButton.style.display = "none";
                     if (otherAppButton1) otherAppButton1.style.display = "none";
+                    if (otherAppButton2) otherAppButton2.style.display = "none";
                             
                     document.getElementById("loginPage").style.display = "flex";
                     document.getElementById("dashboardPage").style.display = "none";
